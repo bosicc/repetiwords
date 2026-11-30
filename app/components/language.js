@@ -235,6 +235,8 @@ const ukrainian = {
   'The Face': 'Обличчя', 'Time': 'Час', 'Time and Dates': 'Час і дати', 'Times of the Day': 'Частини доби',
   'Transportation': 'Транспорт', 'Useful Sentences': 'Корисні речення', 'Verbs': 'Дієслова', 'Weather': 'Погода',
   'Vocabulary list': 'Список слів', 'Word level': 'Рівень слова', 'All levels': 'Усі рівні', 'Unassigned': 'Не визначено',
+  'Conjugate': 'Дієвідмінювання', 'Back to vocabulary': 'Назад до словника',
+  'Verb conjugation': 'Дієвідмінювання', '(irregular)': '(неправильне дієслово)',
   'Category': 'Категорія', 'All categories': 'Усі категорії', 'Uncategorized': 'Без категорії', 'Reset filters': 'Скинути фільтри',
   'Portuguese': 'Португальська', 'English': 'Англійська', 'Ukrainian': 'Українська', 'Level': 'Рівень',
   'No words match these filters.': 'За цими фільтрами слів не знайдено.',
