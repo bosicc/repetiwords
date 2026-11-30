@@ -2,7 +2,7 @@ import { getPortugueseEndingParts } from '../../../../lib/portuguese-conjugation
 import styles from './conjugation.module.css';
 
 function ConjugatedForm({ verb, form, compound, irregular }) {
-  if (!irregular) return form;
+  if (irregular) return form;
   return getPortugueseEndingParts(verb, form, compound).map(({ text, ending }, index) =>
     ending ? <strong key={index} className={styles.ending}>{text}</strong> : text);
 }
