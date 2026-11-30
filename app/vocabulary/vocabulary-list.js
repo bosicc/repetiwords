@@ -45,7 +45,16 @@ export default function VocabularyList({ words }) {
     {filtered.length ? <div className="vocabulary-table"><table>
       <thead><tr><th scope="col">{t(studyLanguages[studyLanguage])}</th><th scope="col">{t(language === "uk" ? "Ukrainian" : "English")}</th><th scope="col"><Text>Level</Text></th><th scope="col"><Text>Category</Text></th></tr></thead>
       <tbody>{filtered.map((word) => <tr key={word.id}>
-        <td lang={studyLanguage}><strong>{word.portuguese}</strong></td><td lang={language}>{(language === "uk" ? word.ukrainian : word.english) || t("Translation unavailable")}</td><td>{word.level || t('Unassigned')}</td>
+        <td>
+          <strong lang={studyLanguage}>{word.portuguese}</strong>
+          {word.conjugation && <Link
+            className={styles.conjugate}
+            href={`/vocabulary/conjugation/${encodeURIComponent(word.conjugation)}`}
+            prefetch={false}
+          >
+            {t('Conjugate')}<span className={styles.srOnly}> <span lang="pt-PT">{word.portuguese}</span></span>
+          </Link>}
+        </td><td lang={language}>{(language === "uk" ? word.ukrainian : word.english) || t("Translation unavailable")}</td><td>{word.level || t('Unassigned')}</td>
         <td>{word.categories.length ? word.categories.map(t).join(', ') : t('Uncategorized')}</td>
       </tr>)}</tbody>
     </table></div> : <div className="card"><p><Text>No words match these filters.</Text></p></div>}
