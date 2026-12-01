@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getPortugueseConjugation, getPortugueseEndingParts, getPortugueseVerb } from '../lib/portuguese-conjugations/index.js';
+import { getPortugueseConjugation, getPortugueseEndingParts, getPortugueseTenseRule, getPortugueseVerb } from '../lib/portuguese-conjugations/index.js';
 
 function getRows(verb, label) {
   const conjugation = getPortugueseConjugation(verb);
@@ -53,4 +53,32 @@ test('classifies irregular verbs, including inherited and stem-changing patterns
   for (const verb of ['comer', 'falar', 'partir', 'chegar', 'começar', 'dirigir', 'chover']) {
     assert.equal(getPortugueseConjugation(verb).irregular, false, verb);
   }
+});
+
+test('every displayed tense has a localized rule and a complete formation table', () => {
+  const groups = getPortugueseConjugation('comer').groups;
+  assert.equal(groups.flatMap(group => group.tenses).length, 25);
+  for (const group of groups) {
+    for (const tense of group.tenses) {
+      const rule = getPortugueseTenseRule(tense.id);
+      assert.ok(rule.en && rule.uk && rule.example, tense.id);
+      assert.equal(rule.rows.length, tense.rows.length, tense.id);
+      assert.ok(rule.rows.every(row => row.values.length === (group.compound ? 1 : 3)), tense.id);
+    }
+  }
+  assert.equal(getPortugueseTenseRule('compound-affirmative-imperative'), null);
+  assert.deepEqual(getPortugueseTenseRule('preterite').rows[3].values, ['-ámos', '-emos', '-imos']);
+  assert.deepEqual(getPortugueseTenseRule('conditional').rows[0].values, ['-ia', '-ia', '-ia']);
+  assert.deepEqual(getPortugueseTenseRule('future-subjunctive').rows[0].values, ['—', '—', '—']);
+  assert.deepEqual(getPortugueseTenseRule('negative-imperative').rows.map(row => row.subject),
+    ['tu', 'você', 'nós', 'vós', 'vocês']);
+  assert.equal(getPortugueseTenseRule('compound-imperfect').rows[0].values[0], 'tinha');
+});
+
+test('tenses formed from the infinitive highlight only the endings specified in the rule', () => {
+  const { base } = getPortugueseTenseRule('future');
+  assert.deepEqual(getPortugueseEndingParts('comer', 'comerei', false, base), [
+    { text: 'comer' }, { text: 'ei', ending: true },
+  ]);
+  assert.deepEqual(getPortugueseEndingParts('comer', 'comer', false, base), [{ text: 'comer' }]);
 });

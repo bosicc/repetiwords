@@ -42,15 +42,50 @@
   border-radius: 14px;
 }
 
-.tense h3 {
-  margin: 0;
-  padding: 10px 12px;
+.tenseHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-left: 12px;
   background: #eef1ff;
   border-radius: 13px 13px 0 0;
+}
+
+.tense h3 {
+  margin: 0;
+  padding-block: 8px;
   color: #344ec0;
   font-size: 13px;
   line-height: 1.4;
 }
+
+.infoButton, .closeRule {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #344ec0;
+}
+
+.infoButton span {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.infoButton:hover span { background: #344ec0; color: white; }
+.infoButton:focus-visible { outline-offset: -5px; }
 
 .forms { margin: 0; padding: 5px 12px; }
 .forms > div {
@@ -73,3 +108,46 @@
   font-weight: 750;
 }
 .singleForm { padding: 10px 12px; font-size: 13px; }
+
+.ruleDialog {
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid #e4e7ef;
+  border-radius: 20px;
+  color: #24304a;
+  background: white;
+  box-shadow: 0 16px 52px #19264930;
+}
+
+.ruleDialog::backdrop { background: #17244299; }
+.ruleCard { padding: clamp(16px, 4vw, 24px); }
+.ruleHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ruleHeader p { margin: 0 0 3px; color: #344ec0; font-size: 14px; font-weight: 650; }
+.ruleHeader h2 { margin: 0; font-size: clamp(21px, 4vw, 27px); line-height: 1.15; letter-spacing: -.45px; }
+.closeRule { margin: -6px -6px 0 0; font-size: 29px; line-height: 1; }
+.closeRule:hover { background: #eef1ff; }
+.ruleText { margin: 14px 0; color: #34405b; font-size: 14px; line-height: 1.5; }
+.ruleTable { overflow-x: auto; border: 1px solid #e4e7ef; border-radius: 12px; }
+.ruleTable table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ruleTable th, .ruleTable td { padding: 6px clamp(6px, 2vw, 12px); text-align: left; }
+.ruleTable thead { color: #344ec0; background: #eef1ff; }
+.ruleTable tbody tr + tr { border-top: 1px solid #e4e7ef; }
+.ruleTable tbody th { color: #536078; font-weight: 500; }
+.ruleTable td { color: #07584d; font-weight: 650; white-space: nowrap; }
+.ruleNote { margin: 6px 0 0; font-size: 12px; }
+.ruleExample { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: #def5ee; }
+.ruleExample h3, .verbRuleForms h3 { margin: 0; font-size: 13px; }
+.ruleExample p { margin: 3px 0 0; color: #07584d; font-size: 14px; font-weight: 650; }
+.verbRuleForms { margin-top: 14px; }
+.verbRuleForms p { margin: 3px 0; font-size: 13px; }
+.verbRuleForms ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 12px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.verbRuleForms li { overflow-wrap: anywhere; }
+.verbRuleForms li span { color: #536078; }
+.ruleFooter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 14px; font-size: 13px; }
+.ruleFooter button { min-height: 44px; padding: 8px 14px; color: #344ec0; font-weight: 650; }
+.ruleFooter input { flex-basis: 100%; min-width: 0; padding: 8px; font: inherit; }
+
+@media (max-width: 420px) {
+  .verbRuleForms ul { grid-template-columns: 1fr; }
+}
