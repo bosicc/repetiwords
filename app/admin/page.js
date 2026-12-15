@@ -46,6 +46,7 @@ export default async function AdminPage({ searchParams }) {
     <nav className={`navigation ${styles.navigation}`} aria-label="Main navigation">
       <Link href="/"><Text>Home</Text></Link>
       <Link href="/vocabulary"><Text>Vocabulary</Text></Link>
+      <Link href="/reading"><Text>Reading</Text></Link>
       <Link href="/settings"><Text>Settings</Text></Link>
       <Link href="/admin" aria-current="page"><Text>Admin</Text></Link>
     </nav>

@@ -17,7 +17,7 @@ export async function changeStudyLanguage(code, destination) {
   const user = await requireUser();
   await selectStudyLanguage(getPostgresPool(), user.id, code);
   revalidatePath('/', 'layout');
-  redirect(['/vocabulary', '/word-lists', '/practice', '/settings'].includes(destination) ? destination : '/');
+  redirect(['/vocabulary', '/reading', '/word-lists', '/practice', '/settings'].includes(destination) ? destination : '/');
 }
 
 export async function savePracticeSettings(formData) {

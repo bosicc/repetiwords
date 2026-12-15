@@ -33,5 +33,5 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/', '/login', '/register', '/settings/:path*', '/vocabulary/:path*', '/practice/:path*', '/auth/:path*', '/admin/:path*', '/word-lists/:path*', '/shared/:path*'],
+  matcher: ['/', '/login', '/register', '/settings/:path*', '/vocabulary/:path*', '/reading/:path*', '/practice/:path*', '/auth/:path*', '/admin/:path*', '/word-lists/:path*', '/shared/:path*'],
 };

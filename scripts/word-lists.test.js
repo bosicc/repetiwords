@@ -22,6 +22,14 @@ test('personal lists isolate owners, search existing words, prevent duplicates, 
     const first = createWordLists(pool,owner), second = createWordLists(pool,other);
     await assert.rejects(first.createList('   '));
     await assert.rejects(first.createList('x'.repeat(81)));
+    await assert.rejects(first.saveSelection(null, 'Invalid', [9999]));
+    assert.deepEqual(await first.getLists(), []);
+    const reading = await second.saveSelection(null, 'Reading', [2,2]);
+    await second.saveSelection(reading, null, [2,3]);
+    assert.equal((await second.getList(reading)).words.length, 2);
+    await assert.rejects(first.saveSelection(reading, null, [1]));
+    await assert.rejects(createWordLists(pool, other, 'es-ES').saveSelection(reading, null, [1]));
+    await assert.rejects(createWordLists(pool, other, 'es-ES').saveSelection(null, 'Spanish', [1]));
     const id = await first.createList(' My café words ');
     assert.equal((await first.getList(id)).name,'My café words');
     await first.renameList(id,'  Everyday words  ');
@@ -30,7 +38,7 @@ test('personal lists isolate owners, search existing words, prevent duplicates, 
     await assert.rejects(first.renameList(id,'  '));
     await assert.rejects(first.renameList(id,'x'.repeat(81)));
     assert.equal(await second.getList(id),null);
-    assert.deepEqual(await second.getLists(),[]);
+    assert.deepEqual((await second.getLists()).map(list => list.id), [reading]);
     await assert.rejects(second.addWord(id,1));
     await assert.rejects(second.searchWords(id,'coffee'));
     assert.equal((await first.searchWords(id,'coffee'))[0].portuguese,'café');

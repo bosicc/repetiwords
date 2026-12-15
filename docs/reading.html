@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading studio · Repeti Words</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eff2fa;color:#202e4c;font:16px/1.5 system-ui,sans-serif}
+main{max-width:580px;margin:auto;background:#fffefa;min-height:100dvh;padding:0 clamp(18px,5vw,36px) 28px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:74px;font-weight:700;letter-spacing:-.4px}
+button,input,select{font:inherit;color:inherit;min-height:44px;background:white;border:1px solid #dce1ed;border-radius:13px;padding:8px 13px;max-width:100%}
+button,select{cursor:pointer}
+button{font-weight:600;font-size:15px}
+button:hover{background:#edf1ff;color:#2746bd}
+button:focus-visible{outline:2px solid #405fd8}
+nav{display:flex;gap:6px;margin:12px 0 18px}
+nav button{flex:1;padding:4px}
+.primary,nav [aria-pressed=true]{background:#3655cd;color:white;border:0}
+.primary{padding:13px 20px}
+small,.hint{color:#606d83;font-size:14px;font-weight:400;letter-spacing:0}
+.tag{color:#3655cd;font-size:12px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase}
+h1,h2{font: bold 34px/1.13 Georgia,serif;margin:12px 0;overflow-wrap:anywhere;letter-spacing:-.8px}
+h2{font-size:27px}
+svg{display:block;width:100%;border-radius:18px;margin-bottom:20px}
+article{font:21px/1.85 Georgia,serif;margin:18px 0 28px}
+article p{margin:0 0 .85em}
+article button{font:inherit;border:none;background:none;padding:0;min-height:0;border-radius:4px}
+article [aria-pressed=true]{background:#ffebae;box-shadow:0 2px #dca539}
+footer{position:sticky;bottom:0;background:#fffefa;border-top:1px solid #dee2ea;padding:13px 0 max(13px,env(safe-area-inset-bottom))}
+dialog{width:min(96%,540px);margin:auto auto 10px;border:none;border-radius:22px;padding:24px;color:inherit}
+dialog::backdrop{background:#14224442}
+label{display:block;font-weight:600;margin:18px 0 6px}
+select,input,.wide{width:100%;margin-bottom:10px}
+.choice{display:flex;align-items:center;gap:14px;font-weight:400;border-bottom:1px solid #e0e5ef;padding:14px 0;margin:0}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:#3655cd;margin:0}
+.card{margin:28px 0;background:#eff3ff;border-radius:22px;text-align:center;padding:56px 10px}
+@media(min-width:650px){main{margin:24px auto;border-radius:26px;box-shadow:0 12px 64px #1e3c7810}}
+</style>
+<main id="app"></main>
+<dialog id="sheet"></dialog>
+<script>
+const app=document.querySelector('main'), sheet=document.querySelector('dialog')
+const art=`<svg viewBox="0 0 480 126" aria-label="Lisbon rooftops above the Tagus at sunset" role="img">
+<defs>
+<g id="house"><path fill="currentColor" d="M0 0h44v73H0z"/><path fill="#c65336" d="M-3 0l11-12h29L47 0z"/>
+<path stroke="#35436b" stroke-width="6" stroke-dasharray="11 9" d="M10 9v54M22 9v54M34 9v54"/></g>
+</defs>
+<path fill="#ffd7a7" d="M0 0h480v126H0z"/><circle fill="#fff3cd" cx="342" cy="48" r="34"/>
+<path fill="#dc9080" d="M0 34Q90 5 228 64T480 54V126H0"/>
+<path fill="#417e99" d="M0 77h480v49H0z"/>
+<path stroke="#ffdfa1" stroke-width="3" d="M304 82h68m-53 8h64m-81 9h43m-20 9h39m-50 10h29"/>
+<path fill="#fff7db" d="M391 95h19V65zM414 74v21h11z"/><path fill="#23335a" d="M387 98h42l-8 6h-26z"/>
+<use href="#house" x="-4" y="33" color="#e99850"/><use href="#house" x="41" y="48" color="#fff4d5"/>
+<use href="#house" x="86" y="34" color="#ffbb49"/><use href="#house" x="131" y="60" color="#f0aa88"/>
+<use href="#house" x="176" y="72" color="#fff4d5"/><use href="#house" x="221" y="93" color="#ffc25f"/>
+<path fill="#263859" d="M0 74l84 11 67 22 150 19H0"/>
+<path fill="none" stroke="#35436b" stroke-width="2" d="M220 29q7-1 12 5 3-7 11-8m15-8q6 0 9 4 2-5 8-6"/>
+</svg>`
+const topics={
+ Food:{
+  choices:[['Fruit','maçã','pera','laranja'],['Drink','leite','chá','café']],
+  A1:['O pequeno-almoço',`É de manhã. A Rita tem fome. Na cozinha há pão, queijo e uma @.
+A Rita corta o pão e põe o queijo no pão. Depois, bebe #.
+E a @? Vai na mochila da Rita. É para o lanche!`],
+  A2:['Um bolo para dois',`Ontem, o Rui quis fazer um bolo de @. Tinha farinha, ovos e açúcar, mas só tinha uma @.
+Cortou a fruta em pedaços pequenos e fez um bolo pequeno. Enquanto o bolo estava no forno, preparou #.
+Às cinco, a irmã chegou com outro bolo. Agora tinham dois bolos e só duas pessoas para os comer!`],
+  B1:['A receita da avó',`Sempre que a avó fazia arroz doce, a cozinha ficava com um cheiro a canela e a @. Na receita, porém, não havia fruta nenhuma.
+No domingo, tentei fazer a sobremesa pela primeira vez. Segui as instruções, mas faltava qualquer coisa. Enquanto bebia #, lembrei-me de uma panela pequena que a avó costumava deixar ao lume.
+Descasquei uma @ e pus a casca a ferver em água nessa panela. De repente, a cozinha cheirava à minha infância. O segredo da avó nunca tinha estado no arroz.`]
+ },
+ Shopping:{
+  choices:[['Item','camisa','saia','camisola'],['Colour','azul','verde','rosa']],
+  A1:['Na loja',`A Ana entra na loja. Quer uma @ #. A loja tem uma @ # na montra.
+— Quanto custa esta @?
+— Custa dez euros.
+A Ana tem vinte euros. Compra a @ e paga em dinheiro. Recebe dez euros de troco.`],
+  A2:['O tamanho certo',`Ontem comprei uma @ # para a minha irmã. Em casa, ela experimentou a @, mas era demasiado grande.
+Hoje voltei à loja com o talão. Pedi um tamanho mais pequeno. A empregada procurou no armazém e voltou com duas cores.
+Escolhi a mesma cor. Desta vez, a @ serviu perfeitamente!`],
+  B1:['Um negócio na feira',`No sábado, vi uma @ # numa banca da feira. Parecia nova, embora lhe faltasse um botão. O vendedor pediu quinze euros, mas eu só tinha dez.
+Quando me preparava para ir embora, reparei numa caixa cheia de botões. Perguntei se podia levar a @ por dez euros se eu própria resolvesse o problema.
+O vendedor sorriu e aceitou a proposta. Antes de sair, escolhi um botão da caixa. Foi então que ele disse, muito sério, que os botões custavam cinco euros cada um.`]
+ }
+}
+const glossary=`maçã apple|pera pear|laranja orange|leite milk|chá tea|café coffee|é is|de of|manhã morning|a the / to|rita Rita (name)|tem has|fome hunger|na in the|cozinha kitchen|há there is|pão bread|queijo cheese|e and|uma a|corta cuts|o the|põe puts|no in the / on the|depois then|bebe drinks|um a / one|vai goes|mochila backpack|da of the|para for / to|lanche snack
+ontem yesterday|rui Rui (name)|quis wanted|fazer make|bolo cake|tinha had|farinha flour|ovos eggs|açúcar sugar|mas but|só only|cortou cut|fruta fruit|em in / into|pedaços pieces|pequenos small|fez made|pequeno small|enquanto while|estava was|forno oven|preparou prepared|às at|cinco five|irmã sister|chegou arrived|com with|outro another|agora now|tinham they had|dois two|bolos cakes|duas two|pessoas people|os them|comer eat
+sempre always|que that / when|avó grandmother|fazia made|arroz rice|doce sweet|ficava would get|cheiro smell|canela cinnamon|receita recipe|porém however|não not|havia there was|nenhuma none|domingo Sunday|tentei I tried|sobremesa dessert|pela for the|primeira first|vez time|segui I followed|as the|instruções instructions|faltava was missing|qualquer some|coisa thing|bebia I was drinking|lembrei-me I remembered|panela pot|pequena small|costumava used to|deixar leave|ao on the|lume heat|descasquei I peeled|pus I put|casca peel|ferver boil|água water|nessa in that|repente suddenly (de repente)|cheirava smelled|à to the / of|minha my|infância childhood|segredo secret|nunca never|estado been
+camisa shirt|saia skirt|camisola sweater|azul blue|verde green|rosa pink|ana Ana (name)|entra enters|loja shop|quer wants|montra shop window|quanto how much|custa costs|esta this|dez ten|euros euros|vinte twenty|compra buys|paga pays|dinheiro cash|recebe receives|troco change
+comprei I bought|casa home|ela she|experimentou tried on|era was|demasiado too|grande big|hoje today|voltei I returned|talão receipt|pedi I asked for|tamanho size|mais more|empregada shop assistant|procurou searched|armazém stockroom|voltou came back|cores colours|escolhi I chose|mesma same|cor colour|desta this|serviu fit|perfeitamente perfectly
+sábado Saturday|vi I saw|numa at a|banca stall|feira market|parecia looked|nova new|embora although / away|lhe to it|faltasse was missing|botão button|vendedor seller|pediu asked for|quinze fifteen|eu I|quando when|me myself|preparava was getting ready|ir go|reparei I noticed|caixa box|cheia full|botões buttons|perguntei I asked|se if|podia could|levar take|por for|própria myself|resolvesse solved|problema problem|sorriu smiled|aceitou accepted|proposta offer|antes before|sair leave|foi it was|então then|ele he|disse said|muito very|sério serious|custavam cost|cada each`
+const meanings=Object.fromEntries(glossary.trim().split(/[|\n]/).map(pair=>[pair.split(" ")[0],pair.slice(pair.indexOf(" ")+1)]))
+let topic="Food",level="A1",firstWord="maçã",secondWord="leite",lists=[],persistent=true
+const drafts=new Map()
+let marked
+try{lists=JSON.parse(localStorage.getItem('reading-demo-v1')||'[]')}catch{persistent=false}
+const header=`<header><span>Repeti Words <small> / Reading</small></span><button onclick="library()">My lists</button></header>`
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function passage(){
+ return topics[topic][level][1].replaceAll('@',firstWord).replaceAll('#',secondWord)
+}
+function reader(){
+ const key=topic+level
+ if(!drafts.has(key)) drafts.set(key,new Map())
+ marked=drafts.get(key)
+ app.innerHTML=header+`<div class="row"><span class="tag">Português · Portugal</span><button onclick="custom()">Personalize</button></div>
+ <nav aria-label="Topic">${Object.keys(topics).map(t=>`<button aria-pressed="${topic===t}" onclick="changeTopic('${t}')">${t}</button>`).join('')}</nav>
+ <nav aria-label="CEFR level">${['A1','A2','B1'].map(l=>`<button aria-pressed="${level===l}" onclick="changeLevel('${l}')">${l}</button>`).join('')}</nav>
+ ${art}<small>${level} · ${passage().split(/\s+/).length} words · Short story</small>
+ <h1 lang="pt-PT">${topics[topic][level][0]}</h1><div class="hint">Tap a word to translate it. Review marked words when you finish.</div>
+ <article lang="pt-PT">${passage().split('\n').map(line=>'<p>'+line.replace(/[\p{L}-]+/gu,w=>`<button onclick="lookup(this)">${w}</button>`)+'</p>').join('')}</article>
+ <footer><strong id="count"></strong><button class="primary" onclick="review()">Finish reading →</button></footer>`
+ sync()
+}
+function sync(){
+ document.querySelectorAll('article button').forEach(b=>b.setAttribute('aria-pressed',marked.has(b.textContent.toLowerCase())))
+ document.querySelector('#count').textContent=marked.size+' marked'
+}
+function changeTopic(t){
+ if(t===topic)return
+ topic=t
+ firstWord=topics[t].choices[0][1]
+ secondWord=topics[t].choices[1][1]
+ reader()
+}
+function changeLevel(l){level=l;reader()}
+function custom(){
+ const [[first,...firstOptions],[second,...secondOptions]]=topics[topic].choices
+ const select=(name,options,value)=>`<label for="${name}">${name}</label><select id="${name}">${options.map(w=>`<option value="${w}" ${w===value?'selected':''}>${w} · ${meanings[w]}</option>`).join('')}</select>`
+ sheet.innerHTML=`<h2>Words I know</h2>Choose two familiar words to build into this story. Your marked words stay in review across versions.
+ ${select(first,firstOptions,firstWord)}${select(second,secondOptions,secondWord)}
+ <button class="primary wide" onclick="adapt()">Create my version</button><button class="wide" onclick="sheet.close()">Cancel</button>`
+ sheet.showModal()
+}
+function adapt(){
+ firstWord=sheet.querySelectorAll('select')[0].value
+ secondWord=sheet.querySelectorAll('select')[1].value
+ sheet.close();reader()
+}
+function lookup(button){
+ const w=button.textContent.toLowerCase()
+ const meaning=w==='os'&&topic==='Shopping'?'the':
+  w==='embora'?'although / away (ir embora)':
+  w==='doce'?'sweet (arroz doce · rice pudding)':
+  w==='fome'?'hunger (tem fome · is hungry)':meanings[w]
+ marked.set(w,meaning);sync()
+ sheet.innerHTML=`<div class="row"><span class="tag">✓ Marked for review</span><button onclick="sheet.close()">Done</button></div><h2 lang="pt-PT">${button.textContent}</h2><p>${meaning}</p><button class="wide">Remove mark</button>`
+ sheet.lastElementChild.onclick=()=>{marked.delete(w);sync();sheet.close()}
+ sheet.showModal()
+}
+function screen(html){
+ app.innerHTML=header+'<button onclick="reader()">← Back to reading</button>'+html
+ window.scrollTo(0,0)
+}
+function options(){
+ return lists.map((list,i)=>`<option value="${i}">${escapeText(list.name)}</option>`).join('')
+}
+function review(){
+ screen(`<h1>Review your words</h1>`+(marked.size?`
+ <small>Keep the words you want to practice.</small>
+ ${[...marked].map(([w,m])=>`<label class="choice"><input type="checkbox" checked value="${w}"><span><strong>${w}</strong> · ${m}</span></label>`).join('')}
+ <label for="destination">Add to</label><select id="destination" onchange="document.querySelector('#name').hidden=this.value!==''"><option value="">Create a new list</option>${options()}</select>
+ <input id="name" aria-label="List name" maxlength="70" value="${topics[topic][level][0]} · ${level}">
+ <button class="primary wide" onclick="save()">Save selected words</button>
+ <small id="status" role="status">Demo lists stay in this browser.</small>`:
+ '<p>No words marked. Try another level or personalize the story.</p>'))
+}
+function save(){
+ const selected=[...document.querySelectorAll('input:checked')].map(el=>[el.value,marked.get(el.value)])
+ const target=document.querySelector('#destination').value,name=document.querySelector('#name').value.trim()
+ if(!selected.length||(!target&&!name)){
+  document.querySelector('#status').textContent='Select at least one word and give your list a name.'
+  return
+ }
+ const i=target===''?lists.push({name,words:[]})-1:Number(target)
+ const list=lists[i],before=list.words.length
+ list.words=[...new Map([...list.words,...selected])]
+ try{localStorage.setItem('reading-demo-v1',JSON.stringify(lists))}catch{persistent=false}
+ marked.clear()
+ library(`${list.words.length-before} added to ${escapeText(list.name)} · ${selected.length-list.words.length+before} already saved`)
+}
+function library(message=''){
+ screen(`<h1>My lists</h1><small>${persistent?'Demo lists on this browser':'Storage unavailable. Lists last until reload.'}</small><p role="status">${message}</p>
+ ${lists.map((list,i)=>`<div class="choice row"><span style="overflow-wrap:anywhere">${escapeText(list.name)}<br><small>${list.words.length} saved</small></span><button class="primary" onclick="practice(${i})">Practice</button></div>`).join('')||'Finish a story to save your first list.'}`)
+}
+function practice(i,queue=lists[i].words,again=[]){
+ if(!queue.length){
+  screen(`<h1>Round complete</h1><p>${again.length} left to review.</p><button class="primary wide">${again.length?'Repeat missed words':'My lists'}</button>`)
+  app.lastElementChild.onclick=()=>again.length?practice(i,again):library()
+  return
+ }
+ const [[word,meaning],...rest]=queue
+ screen(`<div class="card"><span class="tag">${queue.length} remaining</span><h1 lang="pt-PT">${escapeText(word)}</h1><p hidden>${escapeText(meaning)}</p></div><button class="primary wide">Reveal meaning</button>`)
+ app.lastElementChild.onclick=()=>{
+  app.querySelector('.card p').hidden=false
+  app.lastElementChild.remove()
+  for(const known of [true,false]){
+   const b=document.createElement('button')
+   b.textContent=known?'I knew it':'Review again'
+   b.className=known?'primary wide':'wide'
+   b.onclick=()=>practice(i,rest,known?again:[...again,queue[0]])
+   app.append(b)
+  }
+ }
+}
+reader()
+</script>
+</html>

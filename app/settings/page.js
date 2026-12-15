@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Navigation from '../components/navigation';
 import { getPracticeWordCount } from '../../lib/practice-settings';
 import { Text, LanguageSettings } from '../components/language';
 import SettingsForm from './settings-form';
@@ -8,10 +8,7 @@ export default async function SettingsPage() {
   const user = await requireUser();
   const count = await getPracticeWordCount();
   return <main>
-    <nav className="navigation" aria-label="Main navigation">
-      <Link href="/"><Text>Home</Text></Link><Link href="/vocabulary"><Text>Vocabulary</Text></Link>
-      <Link href="/word-lists"><Text>My words lists</Text></Link><Link href="/settings" aria-current="page"><Text>Settings</Text></Link>
-    </nav>
+    <Navigation current="/settings" />
     <h1><Text>Settings</Text></h1>
     <section className="card settings-section" aria-labelledby="account-heading">
       <h2 id="account-heading"><Text>Account</Text></h2>

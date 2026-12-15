@@ -3,6 +3,18 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const ukrainian = {
+  'All topics': 'Усі теми', 'Back to stories': 'До списку текстів',
+  'School supplies': 'Шкільне приладдя', 'Filling': 'Начинка', 'Clothing': 'Одяг',
+  'Reading': 'Читання', 'Food': 'Їжа', 'Shopping': 'Покупки',
+  'Choose Portuguese in the header to read these stories.': 'Виберіть португальську мову вгорі, щоб читати ці історії.',
+  'Back to reading': 'До читання', 'Review your words': 'Перегляньте свої слова',
+  'Tap a word in the story to mark it.': 'Натисніть слово в тексті, щоб позначити його.',
+  'Translation only': 'Лише переклад', 'Add to': 'Додати до',
+  'Personalize with words I know': 'Підібрати знайомі слова',
+  'Fruit': 'Фрукт', 'Drink': 'Напій', 'Item': 'Одяг', 'Colour': 'Колір',
+  'Tap to translate and mark words.': 'Натисніть слово, щоб перекласти й позначити його.',
+  'Marked': 'Позначено', 'Finish reading': 'Завершити читання',
+  'Remove mark': 'Зняти позначку', 'Done': 'Готово',
   'Forgot password?': 'Забули пароль?',
   'Reset your password': 'Відновлення пароля',
   'Choose a new password': 'Виберіть новий пароль',

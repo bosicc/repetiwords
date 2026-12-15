@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Navigation from '../components/navigation';
 import { requireUser } from '../../lib/auth';
 import { getPracticeWordCount, getPracticeMode } from '../../lib/practice-settings';
 import { Text } from '../components/language';
@@ -34,11 +34,7 @@ export default async function PracticeLaunchPage({ searchParams }) {
   const [count, mode] = await Promise.all([getPracticeWordCount(), getPracticeMode(user.id)]);
 
   return <main className="practice-picker-page">
-    <nav className="navigation" aria-label="Main navigation">
-      <Link href="/"><Text>Home</Text></Link>
-      <Link href="/vocabulary"><Text>Vocabulary</Text></Link>
-      <Link href="/word-lists"><Text>My words lists</Text></Link><Link href="/settings"><Text>Settings</Text></Link>
-    </nav>
+    <Navigation current="/practice" />
     <div className="practice-picker-heading">
       <h1>{list ? list.name : <Text>{scope.topic ? 'Practice by topic' : 'Choose your practice'}</Text>}</h1>
     </div>
